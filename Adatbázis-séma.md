@@ -1,4 +1,8 @@
 # Adatbázis séma kialakítása:
+
+## Base 
+* ID
+
 ## Felhasználó
 * Felhasználónév
 * Jelszó
@@ -12,6 +16,12 @@
 * Lakóhely
 * Utolsó ismert tartózkodási hely
 * KM (Sugár) [RÁDIUS] {RÁDIOSZ}
+* Aktuális cimborák
+* Egy heti ráérési tábla
+* Bejelentkezve
+
+## Jogok
+* Név
 
 ## Cím
 * Város
@@ -22,4 +32,14 @@
 * Cím
 * Árkategória
 * Nyitvatartás
+
+## Pia
+* Név
+* Ital típus
+
+## Ital típus
+* Név
+
+
+
 
