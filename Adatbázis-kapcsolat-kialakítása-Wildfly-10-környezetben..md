@@ -28,7 +28,9 @@ Driver:
 </driver>
 </drivers>
 ```
-A MySQL driver hozzá kell adni a Wildfly modules mappájában a megfelelő helyre (modules\system\layers\base\com\mysql\main): "mysql-connector-java-5.1.38.jar"
+A MySQL driver hozzá kell adni a Wildfly modules mappájában a megfelelő helyre 
+"mysql-connector-java-5.1.38.jar"
+(modules\system\layers\base\com\mysql\main): 
 Mappába amelyhez csatolni kell egy module.xml fájlt aminek a következőket kell tartalmaznia:
 ```
  <module xmlns="urn:jboss:module:1.3" name="com.mysql">
