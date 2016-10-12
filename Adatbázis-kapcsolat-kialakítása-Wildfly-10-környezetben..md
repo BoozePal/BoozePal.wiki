@@ -2,7 +2,18 @@
 
 JNDI neve: java:/boozePalMySQL
 A Wildfly-ban mielőtt használni szeretnéd be kell állítani egy datasource-t illetve hozzá kell adni a MySQL drivert a standalone.xml-hez.
-
+A MySQL connectort be kell másolnod a modules\system\layers\base\com\mysql\main mappába amelyhez csatolni kell egy module.xml fájlt aminek a következőket kell tartalmaznia:
+```
+ <module xmlns="urn:jboss:module:1.3" name="com.mysql">
+         <resources>
+         <resource-root path="mysql-connector-java-5.1.38.jar"/>
+     </resources>
+      <dependencies>
+       <module name="javax.api"/>
+    </dependencies>
+ </module>
+```
+Ezután a standalone.xml-ben a datasource hozzáadása.
 DataSource:
 ```
  <datasource jta="true" jndi-name="java:/boozePalMySQL" pool-name="boozePalMySQL" enabled="true" use-ccm="true">
