@@ -2,7 +2,7 @@
 
 JNDI neve: java:/boozePalMySQL
 A Wildfly-ban mielőtt használni szeretnéd be kell állítani egy datasource-t.
-Ezután a standalone.xml-ben a datasource hozzáadása.
+standalone.xml-ben a datasource hozzáadása.
 DataSource:
 ```
  <datasource jta="true" jndi-name="java:/boozePalMySQL" pool-name="boozePalMySQL" enabled="true" use-ccm="true">
