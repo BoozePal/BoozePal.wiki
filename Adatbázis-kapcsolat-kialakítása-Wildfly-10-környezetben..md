@@ -1,18 +1,7 @@
 # Az alkalmazás összekötése MySQL adatbázissal.
 
 JNDI neve: java:/boozePalMySQL
-A Wildfly-ban mielőtt használni szeretnéd be kell állítani egy datasource-t illetve hozzá kell adni a MySQL drivert a standalone.xml-hez.
-A MySQL connectort be kell másolnod a modules\system\layers\base\com\mysql\main mappába amelyhez csatolni kell egy module.xml fájlt aminek a következőket kell tartalmaznia:
-```
- <module xmlns="urn:jboss:module:1.3" name="com.mysql">
-         <resources>
-         <resource-root path="mysql-connector-java-5.1.38.jar"/>
-     </resources>
-      <dependencies>
-       <module name="javax.api"/>
-    </dependencies>
- </module>
-```
+A Wildfly-ban mielőtt használni szeretnéd be kell állítani egy datasource-t.
 Ezután a standalone.xml-ben a datasource hozzáadása.
 DataSource:
 ```
@@ -31,10 +20,24 @@ DataSource:
      </validation>
 </datasource>
 ```
-<drivers> tagen belül pedig miután a MySQL driver hozzá van adva a Wildfly modules mappájában a megfelelő helyre (modules\system\layers\base\com\mysql\main):
+Driver: 
 ```
+<drivers>
 <driver name="mysql" module="com.mysql">
    <xa-datasource-class>com.mysql.jdbc.jdbc2.optional.MysqlXADataSource</xa-datasource-class>
 </driver>
+</drivers>
+```
+A MySQL driver hozzá kell adni a Wildfly modules mappájában a megfelelő helyre (modules\system\layers\base\com\mysql\main): "mysql-connector-java-5.1.38.jar"
+Mappába amelyhez csatolni kell egy module.xml fájlt aminek a következőket kell tartalmaznia:
+```
+ <module xmlns="urn:jboss:module:1.3" name="com.mysql">
+         <resources>
+         <resource-root path="mysql-connector-java-5.1.38.jar"/>
+     </resources>
+      <dependencies>
+       <module name="javax.api"/>
+    </dependencies>
+ </module>
 ```
 Az alkalmazás alapból a MySQL-es data source-t fogja használni, a Spring Data JPA tesztekhez pedig egy In memory H2 db-t.
